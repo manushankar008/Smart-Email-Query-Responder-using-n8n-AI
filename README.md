@@ -1,48 +1,58 @@
-# Smart Email Query Responder using n8n & AI
+# Smart Email Query Responder
 
-This is a real-world automation project I built during my internship, designed to handle incoming emails related to company policies and respond intelligently using AI and vector-based search.
+An n8n-based email automation prototype built during my software automation internship. The workflow is designed to classify incoming work-related email, record the query, retrieve relevant policy context, and prepare an AI-assisted response.
 
-## 📌 Features
-- Automatically triggers when an email is received
-- Filters non-work-related emails
-- Logs email subject & body into Excel for team reference
-- Uses Superbse vector DB to retrieve relevant policy documents
-- Generates appropriate responses using an AI chatbot
-- Sends personalized reply to the sender
+## Problem
 
-## 🧠 Use Case
-Helps organizations save time by automating responses to common employee queries related to company policies.
+Teams repeatedly answer similar internal questions about company policies. This project explores how workflow automation and retrieval-augmented generation (RAG) can reduce repetitive manual replies while keeping a record of incoming queries.
 
-## ⚙️ Tech Stack
-- **n8n** – workflow automation
-- **Gmail API** – email trigger and response
-- **Superbse** – vector search for document retrieval
-- **OpenAI (or other LLM)** – generates response based on policy info
-- **Excel (Google Sheets)** – logging incoming queries
+## Workflow
 
-## 🔄 Workflow Overview
-1. Email received ➡️
-2. Check if it's work-related ➡️
-3. Log subject & body into Excel ➡️
-4. Use vector search on Superbse to find matching policies ➡️
-5. Generate response with AI ➡️
-6. Send reply via Gmail
+1. Gmail receives an incoming message.
+2. An AI classification step determines whether the message is relevant to the workflow.
+3. The email subject and body are logged in a spreadsheet.
+4. A vector-search component is intended to retrieve relevant policy information.
+5. An AI agent uses the available context to draft a response.
+6. The workflow sends a reply through Gmail.
 
-## 📸 Screenshots
-![Screenshot 2025-06-12 172007](https://github.com/user-attachments/assets/1d3dbebc-f9ba-4c1e-8660-22284257f696)
-![Screenshot 2025-06-12 172030](https://github.com/user-attachments/assets/a35dc459-14e9-4b25-b3ae-0db1a72f6a31)
+## Technology
 
+- **n8n** — workflow orchestration
+- **Gmail** — email trigger and reply
+- **Google Sheets** — query logging
+- **Supabase Vector Store** — policy-context retrieval
+- **LLM integration** — classification and response generation
 
-## 📁 Files
-- [workflow.json](https://github.com/manushankar008/Smart-Email-Query-Responder-using-n8n-AI/blob/main/Smart_Email_Query_Responder.jsonhttps://github.com/manushankar008/Smart-Email-Query-Responder-using-n8n-AI/blob/main/Smart_Email_Query_Responder.json) – exported n8n workflow (optional)
-- `sample-email.csv` – dummy input (if you want to include)
+## Workflow export
 
-## 🚀 Getting Started
-To test or deploy this:
-- Set up Gmail and n8n credentials
-- Upload policy docs to Superbse
-- Import workflow into n8n
-- Run and monitor workflows
+The repository includes an n8n workflow export:
 
-## 👨‍💻 Author
-Manu Shankar
+- [Smart_Email_Query_Responder.json](./Smart_Email_Query_Responder.json)
+
+Import it into an n8n instance only after reviewing every node and replacing the example or account-specific integrations with your own credentials and resources.
+
+## Setup
+
+1. Run an n8n instance.
+2. Import the workflow JSON.
+3. Configure Gmail, Google Sheets, Supabase, and model-provider credentials inside n8n's credential manager.
+4. Point the vector-store workflow to a policy document collection you control.
+5. Review the classifier, retrieval, and reply nodes before enabling the workflow on a real mailbox.
+6. Test with non-sensitive sample emails before connecting a production inbox.
+
+No credentials are included as setup instructions. Do not commit API keys, OAuth tokens, mailbox data, private policy documents, or live spreadsheet identifiers.
+
+## Current scope and limitations
+
+- This repository contains an exported workflow rather than a standalone application or hosted service.
+- The workflow should be treated as an internship prototype until its retrieval path, error handling, and permissions have been validated in the target n8n environment.
+- AI-generated replies require human review before being used for sensitive, legal, HR, or policy-critical communication.
+- Do not use real employee or customer data in testing without appropriate authorization and data-protection controls.
+
+## Screenshots
+
+The original workflow screenshots are available in the repository's GitHub attachment history and earlier README version.
+
+## Author
+
+**Manu Shankar** — B.Tech Computer Science and Engineering (Data Science)
