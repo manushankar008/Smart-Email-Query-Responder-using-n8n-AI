@@ -1,0 +1,13 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local exports and logs
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
